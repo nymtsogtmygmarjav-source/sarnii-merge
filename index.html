@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сарны Мэргэ — Tarot & Шагай</title>
+<style>
+:root{--bg:#0d0b17;--panel:#171326;--gold:#d8b56d;--cream:#f4e9d2;--muted:#b6abc7;--line:#3a2e4d;--violet:#8d6ac7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#38264d 0,#151020 42%,#0b0912 100%);color:var(--cream);font:16px/1.55 Georgia,serif;min-height:100vh}
+header{padding:25px 5vw 15px;text-align:center;border-bottom:1px solid #ffffff12}.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif}
+h1{font-size:clamp(32px,6vw,56px);margin:8px 0;color:var(--gold);font-weight:500;letter-spacing:2px}header p{color:var(--muted);margin:0}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:18px 12px;position:sticky;top:0;background:#100d1beF;backdrop-filter:blur(12px);z-index:5}
+button,.tab{border:1px solid var(--line);background:#211a31;color:var(--cream);padding:11px 17px;border-radius:30px;cursor:pointer;font:14px Arial,sans-serif;transition:.2s}
+button:hover,.tab.active{background:var(--gold);color:#17101d;border-color:var(--gold)}button:disabled{opacity:.4;cursor:not-allowed}
+main{max-width:1050px;margin:auto;padding:25px 18px 70px}.view{display:none}.view.active{display:block}
+.intro{text-align:center;margin:18px auto 30px;max-width:700px}.intro h2{font-size:30px;color:var(--gold);font-weight:500;margin:0 0 8px}.intro p{color:var(--muted)}
+.panel{background:linear-gradient(145deg,#1b1629,#14101f);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #0004}
+label{display:block;color:var(--gold);margin:8px 0}.question{width:100%;background:#0f0c18;border:1px solid var(--line);border-radius:10px;color:var(--cream);padding:13px;font:16px Georgia;min-height:48px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0}
+.tarot-card{min-height:180px;border:1px solid var(--gold);border-radius:12px;background:linear-gradient(160deg,#39284e,#171020);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;cursor:pointer;box-shadow:inset 0 0 0 4px #d8b56d18;transition:.25s}
+.tarot-card .symbol{font-size:37px;color:var(--gold)}.tarot-card small{color:#c7b9d6;margin-top:8px}.tarot-card strong{font-size:14px;margin-top:7px}.tarot-card.reversed{transform:rotate(180deg)}.tarot-card.reversed>*{transform:rotate(180deg)}
+.tarot-card.back{background:repeating-linear-gradient(45deg,#21182f,#21182f 8px,#30213f 8px,#30213f 16px)}
+.reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.reading article{background:#100d19;border:1px solid var(--line);border-radius:12px;padding:15px}.reading h3{color:var(--gold);font-size:17px;margin:4px 0}.reading p{color:#d2c7d9;font-size:14px}.muted{color:var(--muted)}
+.shagai-stage{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;padding:25px 0}.die{width:105px;height:105px;border:1px solid var(--gold);border-radius:18px;background:linear-gradient(145deg,#39284e,#171020);display:grid;place-items:center;font-size:48px;box-shadow:0 8px 25px #0006}.die span{font-size:12px;display:block;color:var(--gold);text-align:center}
+.meaning-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.meaning-grid article{padding:15px;border:1px solid var(--line);border-radius:12px;background:#100d19}
+.deck-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px} .deck-grid article{border:1px solid var(--line);border-radius:12px;padding:12px;background:#171326;overflow:hidden;display:flex;flex-direction:column;gap:6px}.deck-grid b{color:var(--gold)}
+.deck-grid .deck-art{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;border:1px solid #d4aa69;box-shadow:0 5px 18px #0008;margin-bottom:5px;transition:transform .45s,filter .45s}
+.deck-grid article:hover .deck-art{transform:scale(1.025);filter:brightness(1.12)}
+footer{text-align:center;color:#897e98;padding:25px;border-top:1px solid #ffffff12;font:12px Arial,sans-serif}
+@media(max-width:650px){.cards{grid-template-columns:repeat(2,1fr)}.tarot-card{min-height:145px}.cards .tarot-card:last-child{grid-column:1/-1;max-width:48%;justify-self:center}main{padding:15px 12px 50px}.panel{padding:16px}}
+
+/* LUXURY TAROT EXPERIENCE */
+body{background:#080611 url('./sarny_interface_bg.jpg') center top/cover fixed no-repeat;color:#f7e8ce}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#090512d9,#0a0615ed 48%,#080611f5);pointer-events:none;z-index:-1}
+header{background:linear-gradient(180deg,#080511d9,#12091b99);border-bottom:1px solid #c99a4b55;backdrop-filter:blur(8px)}
+h1{font-family:Georgia,serif;text-shadow:0 0 22px #d9a64c88,0 0 50px #8b5bd477;letter-spacing:4px}
+nav{background:#10091be8;border-bottom:1px solid #b78a4a55}
+.panel{background:linear-gradient(145deg,#1c1028ed,#0d0918f2);border:1px solid #b88b4d88;box-shadow:0 18px 55px #0009,inset 0 0 30px #9b62c322}
+button{border-color:#bd9254;color:#f6e5c7;background:linear-gradient(145deg,#332044,#160e24);box-shadow:0 4px 18px #0005}
+button:hover,.tab.active{background:linear-gradient(135deg,#f1d18a,#a96b35);color:#1b1020;box-shadow:0 0 24px #e5b45b88}
+.tarot-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:11px;margin:22px 0;perspective:1200px}
+.pick-card{height:132px;border:1px solid #d4a65d;border-radius:9px;cursor:pointer;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .3s,box-shadow .3s;background:linear-gradient(145deg,#291539,#0c0917);box-shadow:0 7px 16px #0009,inset 0 0 0 3px #d4a65d20;overflow:hidden}
+.pick-card:before{content:"☾";position:absolute;inset:7px;border:1px solid #d5a75d88;border-radius:5px;display:grid;place-items:center;color:#e8c37d;font-size:38px;background:repeating-radial-gradient(circle at center,#d7aa4a11 0 2px,transparent 2px 7px)}
+.pick-card:after{content:"✧  ✦  ✧";position:absolute;bottom:13px;left:0;right:0;text-align:center;color:#e5c17b;font-size:12px;letter-spacing:3px}
+.pick-card:hover{transform:translateY(-9px) rotateY(8deg);filter:brightness(1.3);box-shadow:0 14px 26px #c48a3b44}
+.pick-card.selected{outline:2px solid #f5d58d;box-shadow:0 0 25px #e9b65d99;transform:translateY(-12px) scale(1.04)}
+.pick-card.selected:before{content:"✦";font-size:34px}
+.selection-count{text-align:center;color:#e7c783;font-size:14px;margin:12px}
+.spread{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0;perspective:1400px}
+.reveal-card{height:245px;position:relative;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.2,.75,.2,1);cursor:pointer}
+.reveal-card.flipped{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;border:1px solid #e0b86c;box-shadow:0 10px 26px #0009;overflow:hidden}
+.card-back{background:radial-gradient(circle,#352044,#120b1d 72%);display:grid;place-items:center;box-shadow:inset 0 0 0 5px #d8ad6122,inset 0 0 0 8px #d8ad6111}
+.card-back:before{content:"";position:absolute;inset:9px;border:1px solid #d5a65e;border-radius:7px;background:repeating-radial-gradient(circle at center,#d8ad4b12 0 2px,transparent 2px 9px)}
+.card-back span{font-size:54px;color:#eac67f;text-shadow:0 0 25px #dcae55;z-index:1}
+.card-front{transform:rotateY(180deg);background:linear-gradient(160deg,#382044,#100b1b 65%,#21132c);padding:9px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.card-art img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}.card-art{flex:1;width:100%;margin:7px 0;border:1px solid #d4a75f88;border-radius:5px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#9b6a9c66,#1a1028 66%);font-size:55px;color:#f3d18a;text-shadow:0 0 24px #e4b65c}
+.card-front strong{color:#f3d18a;font-size:14px}.card-front small{font-size:9px;color:#c8a96d;letter-spacing:1px}
+.reveal-card.revealed{animation:rise .7s both}@keyframes rise{0%{opacity:0;transform:translateY(45px) rotateY(0)}100%{opacity:1;transform:translateY(0) rotateY(180deg)}}
+.reading article{background:linear-gradient(145deg,#1a1026,#100b18);border-color:#8f693e}.reading h3{color:#f0c878}
+@media(max-width:650px){.tarot-picker{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.pick-card{height:105px}.spread{grid-template-columns:repeat(2,minmax(0,1fr))}.reveal-card{height:220px}.spread .reveal-card:last-child{grid-column:1/-1;max-width:50%;justify-self:center}}
+
+
+/* CELESTIAL LUXURY INTERFACE — matched to the supplied reference */
+:root{--gold:#e7bd75;--cream:#fff0d9;--muted:#d0bdd0;--line:#9b6b4c;--violet:#a56bd0}
+html{scroll-behavior:smooth}
+body{background:#090611 url('./sarny_interface_bg.jpg') center 12%/cover fixed no-repeat!important;color:#fff0dc}
+body:before{z-index:0!important;background:linear-gradient(180deg,rgba(7,4,15,.46),rgba(8,4,17,.72) 42%,rgba(7,4,14,.94))!important}
+body>*{position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:flex-start;gap:22px;text-align:left;padding:20px clamp(18px,4vw,64px);background:linear-gradient(90deg,#080510ee,#10091bb8)!important;border-bottom:1px solid #d6a75a77}
+header:before{content:'☾';font-size:54px;line-height:1;color:#f3c77e;text-shadow:0 0 25px #e9a94d;flex:0 0 auto}
+header .eyebrow{display:none}
+header h1{font-size:clamp(25px,3vw,39px);margin:0;letter-spacing:3px;text-shadow:0 0 18px #e8b45a99}
+header p{font:11px Arial,sans-serif;letter-spacing:2px;color:#e1c9ac;text-transform:uppercase}
+nav{top:0;justify-content:center;gap:12px;padding:12px;background:#090611d9!important;border-bottom:1px solid #b88b4d66;box-shadow:0 8px 30px #0006}
+nav button{min-width:112px;border-radius:13px;padding:12px 18px;background:#1b1028cc;font-size:14px}
+main{max-width:1500px;padding:24px clamp(14px,3vw,48px) 70px}
+.intro{max-width:850px;margin:18px auto 24px;text-shadow:0 2px 12px #000}
+.intro h2{font-size:clamp(28px,4vw,46px);color:#f6d69a;text-shadow:0 0 25px #d99b55aa}
+.intro p{color:#f1dfd2;font-size:15px}
+.panel{background:linear-gradient(145deg,#160c20d9,#090611e8)!important;border:1px solid #d1a05e99!important;border-radius:22px;box-shadow:0 20px 70px #000b,inset 0 0 45px #a66bce18!important;backdrop-filter:blur(8px)}
+.question{background:#0b0714dd;border-color:#bd925c;color:#fff1dc}
+.tarot-picker{grid-template-columns:repeat(10,minmax(0,1fr));gap:13px;max-width:1250px;margin:28px auto}
+.pick-card{height:auto;aspect-ratio:505/752;border:1px solid #e3bd7a!important;border-radius:8px!important;background:#080616 url('./sarny_card_back.png') center/100% 100% no-repeat!important;box-shadow:0 8px 22px #000b,0 0 0 2px #e4bb7022,inset 0 0 12px #f6d28a22!important;overflow:visible}
+.pick-card:before,.pick-card:after{display:none!important}
+.pick-card:hover{transform:translateY(-8px) scale(1.035)!important;filter:brightness(1.2)!important;box-shadow:0 14px 28px #d49a4d66!important}
+.pick-card.selected{outline:2px solid #ffe1a0!important;box-shadow:0 0 0 4px #d59a4c55,0 0 28px #f4c66f!important;transform:translateY(-9px) scale(1.04)!important}
+.selection-count{font-size:16px;color:#ffe0a0;letter-spacing:.5px}
+.actions button{min-width:170px;padding:13px 22px;border-radius:30px}
+.spread{gap:clamp(8px,1.5vw,20px);max-width:1100px;margin:30px auto}
+.reveal-card{height:auto;aspect-ratio:2/3;max-height:340px}
+.card-back{background:#080616 url('./sarny_card_back.png') center/100% 100% no-repeat!important;border:1px solid #e3bd7a}
+.card-back:before,.card-back span{display:none!important}
+.card-front{background:linear-gradient(160deg,#2b1738,#0d0817 65%,#24132d)!important}
+.reading{max-width:1250px;margin:26px auto}
+.reading article,.meaning-grid article,.deck-grid article{background:linear-gradient(145deg,#1b1029ee,#0b0715ee)!important;border:1px solid #a77a50!important;box-shadow:0 10px 30px #0005}
+footer{color:#c4a986}
+@media(max-width:1050px){.tarot-picker{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:650px){header{padding:15px;gap:12px}header:before{font-size:40px}header h1{font-size:24px}header p{font-size:9px;letter-spacing:1px}nav{gap:6px}nav button{min-width:0;padding:10px 12px;font-size:12px}.tarot-picker{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.pick-card{height:auto;aspect-ratio:505/752}.spread{grid-template-columns:repeat(2,minmax(0,1fr))}.reveal-card{height:auto;aspect-ratio:2/3}.spread .reveal-card:last-child{grid-column:1/-1;max-width:48%;justify-self:center}}
+
+
+
+/* FINAL POLISH — supplied celestial card back + reference-inspired interface */
+body{background:#080511 url('./sarny_interface_bg.jpg') center center/cover fixed no-repeat!important}
+body:before{background:radial-gradient(ellipse at 50% 22%,#5c2b7b22,transparent 42%),linear-gradient(180deg,#08051188 0%,#090513b8 48%,#080511f2 100%)!important;z-index:0!important}
+header{min-height:82px;padding:14px clamp(18px,4vw,58px)!important;gap:16px!important;background:linear-gradient(90deg,#090511f2,#140b22dc)!important;border-bottom:1px solid #e6b96c66!important}
+header:before{content:'☾';font-size:58px!important;color:#f4c77e!important;text-shadow:0 0 18px #f3b65d,0 0 38px #a45de4!important}
+header h1{font-size:clamp(25px,3vw,39px)!important;letter-spacing:3px!important}
+header p{font-size:11px!important;letter-spacing:1.8px!important}
+nav{background:#090611e8!important;backdrop-filter:blur(18px);border-bottom:1px solid #d7a65a55!important}
+nav button{min-width:112px!important;border-radius:12px!important;letter-spacing:.3px}
+main{max-width:1500px!important;padding:24px clamp(14px,3vw,46px) 70px!important}
+.intro{max-width:850px!important;margin:18px auto 24px!important;padding:22px 24px;border:1px solid #d6a65b55;border-radius:20px;background:linear-gradient(110deg,#10091bc9,#1b1026a8,#10091bc9);box-shadow:0 10px 45px #0007,inset 0 0 28px #a45de422;backdrop-filter:blur(10px)}
+.intro h2{font-size:clamp(26px,3vw,40px)!important;text-shadow:0 0 22px #dcae5c77}
+.intro p{color:#e2d0d4!important}
+.panel{background:linear-gradient(145deg,#130b20e8,#090611ed)!important;border:1px solid #d6a45d88!important;border-radius:22px!important;box-shadow:0 18px 65px #000b,inset 0 0 35px #a65be51c!important;backdrop-filter:blur(12px)}
+.tarot-picker{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:clamp(7px,1vw,14px)!important;perspective:1600px!important;padding:12px 4px 22px}
+.pick-card{height:auto!important;aspect-ratio:495/742!important;border:1px solid #f0c77a!important;border-radius:9px!important;background-color:#0a0820!important;background-image:url('./sarny_card_back.png'),radial-gradient(circle at 50% 50%,#5b3b73 0 2%,#17102c 55%,#080616 100%)!important;background-position:center!important;background-size:100% 100%,cover!important;background-repeat:no-repeat!important;box-shadow:0 7px 18px #000b,0 0 0 2px #d9a94b22,inset 0 0 18px #f4c66b22!important;transform-style:preserve-3d;overflow:hidden;isolation:isolate}
+.pick-card:before{content:''!important;inset:0!important;border:0!important;border-radius:inherit!important;background:linear-gradient(115deg,transparent 15%,#fff3 34%,transparent 48%)!important;opacity:0;transform:translateX(-130%);transition:transform .8s,opacity .4s!important;pointer-events:none}
+.pick-card:after{content:'✧'!important;bottom:8px!important;left:auto!important;right:9px!important;font-size:13px!important;color:#ffe1a0!important;text-shadow:0 0 10px #ffca65!important;animation:twinkle 2.8s ease-in-out infinite}
+.pick-card:hover{transform:translateY(-10px) rotateY(7deg) scale(1.025)!important;filter:brightness(1.2) saturate(1.1)!important;box-shadow:0 17px 28px #000b,0 0 24px #e7b75d77!important}
+.pick-card:hover:before{opacity:1;transform:translateX(130%)}
+.pick-card.selected{outline:2px solid #ffe4a5!important;outline-offset:3px;box-shadow:0 0 0 4px #d49a3d44,0 0 28px #f4c56e!important;transform:translateY(-12px) scale(1.055)!important;animation:selectedPulse 1.7s ease-in-out infinite alternate}
+.pick-card.selected:after{content:'✦'!important}
+.selection-count{font-size:15px!important;letter-spacing:.5px;color:#ffdfa0!important;text-shadow:0 0 12px #e4a84b77}
+.actions button{min-width:170px;padding:13px 22px!important}
+#revealBtn:not(:disabled){background:linear-gradient(115deg,#f4d18a,#a66acb,#e8b75f)!important;color:#170d21!important;border:1px solid #ffe3a0!important;box-shadow:0 0 24px #bd78e977,0 0 50px #d7a75b33!important;animation:buttonGlow 2.5s ease-in-out infinite alternate}
+.spread{gap:clamp(10px,2vw,24px)!important;max-width:1080px;margin:32px auto!important}
+.card-front{overflow:hidden}.card-front .card-art{height:68%;margin:7px 0;overflow:hidden;border-radius:8px}.card-front strong{display:block;font-size:15px;color:#f4d18a}.reveal-card{height:auto!important;aspect-ratio:2/3!important;filter:drop-shadow(0 12px 18px #000b)}
+.card-back{background-color:#0a0820!important;background-image:url('./sarny_card_back.png'),radial-gradient(circle at 50% 50%,#5b3b73 0 2%,#17102c 55%,#080616 100%)!important;background-position:center!important;background-size:100% 100%,cover!important;background-repeat:no-repeat!important;border:1px solid #f0c77a!important}
+.card-back:before{inset:0!important;border:0!important;border-radius:inherit!important;background:linear-gradient(110deg,transparent 18%,#fff2 40%,transparent 57%);animation:cardShimmer 5s ease-in-out infinite;pointer-events:none}
+.card-back span{font-size:0!important}
+.card-front{border:1px solid #e8bd73!important;background:linear-gradient(155deg,#21122e,#0b0817 70%,#281535)!important;box-shadow:inset 0 0 0 4px #d9aa5522!important}
+.card-art img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}.card-art{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#b57ac566,#21112f 68%)!important;animation:artBreath 3.4s ease-in-out infinite!important}
+.card-art:after{content:'✧  ·  ✦  ·  ✧';position:absolute;inset:0;display:grid;place-items:center;color:#f8d99555;font-size:12px;letter-spacing:8px;animation:orbitGlow 7s linear infinite;pointer-events:none}
+.card-art img{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}.card-art{font-size:clamp(40px,5vw,64px)!important;text-shadow:0 0 18px #f3cb75,0 0 34px #b66cdb!important}
+.reveal-card.flipped{transform:rotateY(180deg) scale(1.015)!important}
+.reveal-card{transition:transform 1.1s cubic-bezier(.18,.82,.2,1),filter .6s!important}
+.reading{max-width:1200px;margin:26px auto!important}
+.reading article{border:1px solid #9f774b!important;box-shadow:0 10px 30px #0007,inset 0 0 24px #9a5ed21a}
+@keyframes twinkle{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
+@keyframes selectedPulse{from{filter:brightness(1)}to{filter:brightness(1.22)}}
+@keyframes buttonGlow{from{filter:brightness(1);box-shadow:0 0 18px #bd78e955}to{filter:brightness(1.14);box-shadow:0 0 32px #bd78e9aa}}
+@keyframes cardShimmer{0%,65%,100%{opacity:.1;transform:translateX(-35%)}35%{opacity:.65;transform:translateX(35%)}}
+@keyframes artBreath{0%,100%{transform:scale(.97);filter:brightness(.95)}50%{transform:scale(1.035);filter:brightness(1.22)}}
+@keyframes orbitGlow{from{transform:rotate(0deg) scale(1)}to{transform:rotate(360deg) scale(1.08)}}
+@media(max-width:1100px){.tarot-picker{grid-template-columns:repeat(8,minmax(0,1fr))!important}}
+@media(max-width:760px){.tarot-picker{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}.intro{padding:17px 14px}.spread{grid-template-columns:repeat(2,minmax(0,1fr))}.reveal-card{height:auto!important}.spread .reveal-card:last-child{grid-column:1/-1;max-width:48%;justify-self:center}}
+@media(max-width:430px){header{gap:10px!important}header:before{font-size:42px!important}header h1{font-size:21px!important}header p{font-size:8px!important}.tarot-picker{grid-template-columns:repeat(4,minmax(0,1fr))!important}.pick-card{min-height:100px}}
+
+</style></head>
+<body>
+<header><div class="eyebrow">Монгол уламжлал · Өөрийгөө танихуй</div><h1>☾ САРНЫ МЭРГЭ ☽</h1><p>Tarot хөзөр · Шагайн мэргэ · Бэлгэдлийн тайлал</p></header>
+<nav>
+<button class="tab active" data-view="tarot">✧ Tarot мэргэ</button><button class="tab" data-view="shagai">᠌᠌᠌ Шагайн мэргэ</button><button class="tab" data-view="deck">78 хөзөр</button><button class="tab" data-view="guide">Тайлбар & заавар</button>
+</nav>
+<main>
+<section id="tarot" class="view active">
+<div class="intro"><div class="eyebrow">✧ THE CELESTIAL ORACLE ✧</div><h2>Таван хөзрийн дэлгэлт</h2><p>Асуултаа зүрхэндээ бодоод, доорх нүүрээ нуусан хөзрүүдээс тавыг сонгоорой. Сонгосон хөзөр бүр нууцаа аажмаар дэлгэнэ.</p></div>
+<div class="panel"><label for="question">✧ Таны асуулт (заавал биш)</label><input id="question" class="question" placeholder="Жишээ: Миний хайр дурлалын замд юу хүлээж байна вэ?"><div class="selection-count" id="selectionCount">0 / 5 хөзөр сонгосон</div><div id="picker" class="tarot-picker"></div><div class="actions"><button id="revealBtn" disabled>✧ Хөзрүүдийг дэлгэх</button><button id="reset" type="button">Дахин сонгох</button></div><div id="spread" class="spread"></div><div id="reading"></div></div>
+</section>
+<section id="shagai" class="view">
+<div class="intro"><h2>Монгол шагайн мэргэ</h2><p>Дөрвөн шагайг орхиж, буусан талаас нь бэлгэдлийн тайлал гаргана. Дахин орхих бүрд шинэ үр дүн гарна.</p></div>
+<div class="panel"><label for="shagaiQ">Юуны тухай мэргэлэх вэ?</label><input id="shagaiQ" class="question" placeholder="Жишээ: Ажил, хайр, аялал, ерөнхий зам мөр...">
+<div class="actions"><button id="throw">᠌Шагай орхих</button></div><div id="dice" class="shagai-stage"></div><div id="shagaiResult"></div></div>
+<div class="meaning-grid"><article><h3>🐎 Морь</h3><p>Хөдөлгөөн, аялал, ахиц дэвшил, шинэ боломж.</p></article><article><h3>🐪 Тэмээ</h3><p>Тэвчээр, холын зорилго, тогтвортой байдал.</p></article><article><h3>🐑 Хонь</h3><p>Амар амгалан, элбэг дэлбэг байдал, эв зохицол.</p></article><article><h3>🐐 Ямаа</h3><p>Сонголт, сэргэлэн байдал, өөрчлөлтөд дасан зохицох.</p></article></div>
+</section>
+<section id="deck" class="view"><div class="intro"><h2>78 Tarot хөзөр</h2><p>Их аркан болон бага арканы хөзрүүдийн нэр, ерөнхий бэлгэдэл.</p></div><input id="filter" class="question" placeholder="Хөзрийн нэрээр хайх..."><div id="deckList" class="deck-grid"></div></section>
+<section id="guide" class="view"><div class="intro"><h2>Мэргэ хэрхэн унших вэ?</h2><p>Энэ сайт нь уламжлал, бэлгэдэл, өөрийгөө эргэцүүлэхэд зориулсан сонирхлын платформ юм.</p></div><div class="panel"><h3 style="color:var(--gold)">Таван хөзрийн байрлал</h3><ol><li><b>Өнгөрсөн:</b> Одоогийн нөхцөлд нөлөөлсөн зүйл.</li><li><b>Одоо:</b> Таны одоогийн байдал, мэдрэмж.</li><li><b>Сорилт:</b> Анхаарах шаардлагатай саад.</li><li><b>Зөвлөгөө:</b> Өөрчилж болох хандлага, алхам.</li><li><b>Боломжит үр дүн:</b> Одоогийн чиглэл үргэлжилбэл гарч болох хувилбар.</li></ol><p class="muted">Хөзөр, шагайн тайлал нь баталгаатай ирээдүйг хэлдэггүй. Эрүүл мэнд, хууль, санхүү зэрэг чухал шийдвэрийг зөвхөн мэргэ дээр үндэслэн бүү гарга.</p></div></section>
+</main><footer>© 2026 Сарны Мэргэ · Монгол хэл дээрх бэлгэдлийн тайлал</footer>
+<script>
+const majors=[
+["Тэнэг","Шинэ эхлэл, эрх чөлөө, эрсдэл"],["Илбэчин","Ур чадвар, санаачилга, боломж"],["Дээд санваартан эмэгтэй","Зөн совин, нууц, дотоод мэдлэг"],["Хатан эх","Өсөлт, халамж, бүтээлч байдал"],["Эзэн хаан","Дэг журам, хариуцлага, тогтвортой байдал"],["Их санваартан","Сургааль, уламжлал, үнэт зүйл"],["Хосууд","Хайр, сонголт, нийцэл"],["Тэрэг","Зориг, урагшлах хөдөлгөөн, ялалт"],["Хүч чадал","Тэвчээр, энэрэл, өөрийгөө хянах"],["Даяанч","Эргэцүүлэл, ганцаардал, дотоод эрэл"],["Хувь заяаны хүрд","Өөрчлөлт, мөчлөг, боломж"],["Шударга ёс","Үнэн, тэнцвэр, хариуцлага"],["Дүүжлэгдсэн хүн","Түр зогсолт, өнцгөө өөрчлөх"],["Үхэл","Төгсгөл ба шинэ эхлэл, хувирал"],["Тэнцвэр","Эв зохицол, тэвчээр, зохицуулалт"],["Чөтгөр","Хамаарал, хүсэл, өөрийгөө хязгаарлах"],["Цамхаг","Гэнэтийн өөрчлөлт, хуучин бүтэц нурах"],["Од","Итгэл найдвар, эдгэрэл, урам зориг"],["Сар","Тодорхойгүй байдал, айдас, зөн совин"],["Нар","Баяр баясгалан, амжилт, ил тод байдал"],["Шүүлт","Сэрэхүй, ухаарал, шийдвэр"],["Ертөнц","Бүрэн бүтэн байдал, зорилгын биелэл"]];
+const suits=[["Саваа","Гал, хүсэл тэмүүлэл, ажил үйлс"],["Аяга","Ус, сэтгэл хөдлөл, харилцаа"],["Илд","Агаар, бодол, сорилт"],["Зоос","Газар, эд хөрөнгө, ажил хэрэг"]];
+const ranks=["Эйс","Хоёр","Гурав","Дөрөв","Тав","Зургаа","Долоо","Найм","Ес","Арав","Хуудас","Хүлэг","Хатан","Хаан"];
+const extra=["Шинэ боломж, эхлэл","Хоёр талын сонголт, тэнцвэр","Хамтын ажиллагаа, өсөлт","Тогтвортой байдал, суурь","Сорилт, зөрчил","Тусламж, урагшлах алхам","Тэвчээр, үнэлгээ","Хөдөлмөр, дадлага","Үр дүн, дотоод хүч","Мөчлөг дуусах, ачаалал","Сониуч зан, мэдээ","Эрч хүч, зоримог алхам","Мэдрэмж, халамж","Манлайлал, хариуцлага"];
+const deck=majors.map((x,i)=>({name:x[0],meaning:x[1],symbol:["✧","☿","☾","♛","♔","♧","♡","⚔","♌","☼","☸","⚖","♆","♠","⚗","⛓","♜","☆","☽","☀","⚡","◎"][i],group:"Их аркан",art:"./sarny_tarot_assets/"+String(i).padStart(2,"0")+"_"+(["The_Fool","The_Magician","The_High_Priestess","The_Empress","The_Emperor","The_Hierophant","The_Lovers","The_Chariot","Strength","The_Hermit","Wheel_of_Fortune","Justice","The_Hanged_Man","Death","Temperance","The_Devil","The_Tower","The_Star","The_Moon","The_Sun","Judgement","The_World"][i])+".webp"}));
+suits.forEach(([s,m])=>ranks.forEach((r,i)=>deck.push({name:r+" "+s,meaning:m+"; "+extra[i],symbol:["✦","◇","♧","✧"][suits.findIndex(x=>x[0]===s)],group:"Бага аркан · "+s,art:"./sarny_tarot_assets/"+String(22+suits.findIndex(x=>x[0]===s)*14+ranks.indexOf(r)).padStart(2,"0")+"_"+["Wands","Cups","Swords","Pentacles"][suits.findIndex(x=>x[0]===s)]+"_"+["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"][ranks.indexOf(r)]+".svg"})));
+
+const detailed = {
+"Тэнэг":["Шинэ эхлэл, эрх чөлөө, туршлага хуримтлуулах аялал. Үр дүн нь тодорхойгүй байсан ч сониуч зан, итгэлээр эхлэх үе.","Шинэ танил, гэнэтийн догдлол, харилцаанд нээлттэй байх. Гэхдээ бодлогогүй амлалт өгөхөөс болгоомжил.","Шинэ төсөл, ажлын чиглэл эсвэл суралцах боломж. Боломжийг судалж, эрсдэлийг тооцоол.","Хайр дурлалд хэт гэнэн хандах, тогтворгүй байдал эсвэл шийдвэрээс зугтахыг илтгэж болно.","Ажлаа төлөвлөлгүй эхлүүлэх, эрсдэлийг үл тоох. Түр азнаж, бодит нөхцөлөө шалга.","Алхам хийхээсээ өмнө зорилгоо тодорхойл. Эрх чөлөө гэдэг хариуцлагагүй байдал биш."],
+"Илбэчин":["Танд хэрэгтэй нөөц, ур чадвар, боломж ойрхон байна. Санаагаа бодит ажил болгох хүчээ ашиглах үе.","Өөртөө итгэлтэй, харилцаагаа санаачилгатай авч явах. Үг, үйлдэл хоёр нийцэж байгаа эсэхийг анзаараарай.","Ур чадвараа харуулах, шинэ ажил эхлүүлэх, хэлэлцээр хийхэд тохиромжтой бэлгэдэл.","Харилцаанд заль, хоосон амлалт эсвэл бодит бус дүр эсгэлт байж болзошгүй.","Ажлын төлөвлөгөө тодорхойгүй, чадвараа бүрэн ашиглахгүй эсвэл бусдад хууртах эрсдэл.","Мэддэг зүйлээ бодит үйлдэл болго. Нөлөөлөх чадвараа шударгаар ашигла."],
+"Дээд санваартан эмэгтэй":["Дотоод мэдрэмж, нуугдмал мэдээлэл, ажиглалт ба тэвчээрийг бэлгэднэ. Бүх зүйл одоохондоо ил болоогүй байж болно.","Хэлээгүй мэдрэмж, дотроо хадгалсан бодол, тайван ажиглах шаардлагатай үе.","Мэдээллийг нягталж, яаран шийдэхгүй байх. Судалгаа, ажиглалт, суралцахад сайн.","Сэтгэлээ нуух, үл ойлголцол, хардалт эсвэл зөн совингоо үл тоох байдал.","Чухал мэдээллийг анзаарахгүй өнгөрөөх, цуурхалд итгэх, төлөвлөгөө дутмаг байх.","Чимээгүй ажигла. Таамгийг баримтаас ялгаж, өөрийн дотоод дуу хоолойг сонс."],
+"Хатан эх":["Өсөлт, элбэг дэлбэг байдал, бүтээлч байдал, халамж. Санаа тань арчилбал үр дүн өгөх боломжтой.","Дулаан дотно байдал, халамж, хайр халамжаа илэрхийлэх. Харилцаа аажмаар гүнзгийрч болно.","Бүтээлч төсөл, хамтын ажиллагаа, ур чадвараа хөгжүүлэхэд үр өгөөжтэй үе.","Хэт хараат болох, өөрийгөө умартах эсвэл халамжийг хяналт болгон хувиргах.","Бүтээмж буурах, ажлын орчинд дэмжлэг дутах, нөөцөө зөв хуваарилах шаардлага.","Бусдыг халамжлахын зэрэгцээ өөрийн хэрэгцээг бас анхаар."],
+"Эзэн хаан":["Дэг журам, бүтэц, хариуцлага, тогтвортой удирдлагыг илтгэнэ. Зорилгодоо хүрэхийн тулд систем хэрэгтэй.","Найдвартай байдал, амлалт, харилцаанд хил хязгаар тогтоох тухай.","Удирдах, төлөвлөх, дүрэм журам тогтоох, урт хугацааны суурь бий болгох үе.","Хатуу хяналт, зөрүүд зан, эрх мэдлээ тулгах эсвэл хэт хөндий байдал.","Буруу зохион байгуулалт, удирдлагын зөрчил, дүрэм журамд баригдах.","Тууштай бай, гэхдээ уян хатан байдлаа бүү алд."],
+"Их санваартан":["Уламжлал, багш, мэдлэг, үнэт зүйл, хамтын итгэл үнэмшлийг бэлгэднэ.","Харилцаагаа албан ёсны болгох, ижил үнэт зүйл дээр нийлэх, гэр бүлтэй танилцах сэдэв.","Сургалт, ментор, байгууллагын дүрэм, мэргэжлийн стандарт дагах нь үр дүнтэй.","Өөрийн үзэл бодлоо бусдад тулгах, хуучин хэвшилд баригдах эсвэл уламжлалт бус зам сонгох хүсэл.","Системтэй зөрчилдөх, заавар дутмаг, суралцах арга барилаа өөрчлөх хэрэгцээ.","Зөвлөгөө ав, гэхдээ эцсийн сонголтоо өөрийн үнэт зүйлтэй нийцүүл."],
+"Хосууд":["Харилцан таталцал, үнэт зүйлийн нийцэл, чухал сонголт. Зөвхөн мэдрэмж бус ухамсарт шийдвэр чухал.","Хайр, харилцан ойлголцол, итгэлцэл, сэтгэлийн холбоог бэлгэднэ.","Түншлэл, хамтын шийдвэр, гэрээ хэлцэл, багийн уялдаа.","Үл ойлголцол, үнэт зүйлийн зөрүү, эргэлзээ эсвэл сонголтоос зайлсхийх.","Түншлэлд зорилго зөрөх, харилцааны асуудлыг шийдэхгүй удах.","Өөрийн хүсэл болон нөгөө хүний хэрэгцээг шударгаар харьцуул."],
+"Тэрэг":["Зориг, сахилга бат, чиглэлээ алдалгүй урагшлах. Саадыг даван гарах хүч бий.","Харилцаанд зорилго нэгтэй байх, хамтдаа урагшлах хүсэл.","Өрсөлдөөн, зорилтот ажил, аялал, ахиц дэвшилд хүчтэй бэлгэдэл.","Яарах, хяналтаа алдах, хоёр өөр чиглэлд зүтгэх.","Ажил удаашрах, төлөвлөгөө сарних, багийн чиглэл тодорхойгүй байх.","Хурдаа бус чиглэлээ эхлээд зөв сонго."],
+"Хүч чадал":["Зөөлөн хүч, тэвчээр, зориг, сэтгэл хөдлөлөө удирдах чадвар.","Энэрэл, хүлээн зөвшөөрөл, тайван харилцаа. Хүчээр бус ойлголцлоор ойртох.","Хүнд ажлыг тууштай хийх, дарамтыг тайван давах чадвар.","Өөртөө итгэлгүй болох, уур бухимдлаа барьж чадахгүй байх.","Ядаргаа, өөрийгөө дутуу үнэлэх, зөрчлийг хүчээр шийдэх оролдлого.","Өөртөө хатуу биш, тууштай бөгөөд энэрэнгүй ханд."],
+"Даяанч":["Дотоод эрэл, ганцаараа бодох, туршлагаас суралцах үе.","Түр зай авах, өөрийн мэдрэмжийг ойлгох хэрэгцээ. Энэ нь заавал салалт гэсэн үг биш.","Мэргэжлийн мэдлэгээ гүнзгийрүүлэх, судалгаа хийх, бие даан төвлөрөх.","Хэт тусгаарлагдах, сэтгэлээ хаах, бусдаас тусламж авахгүй байх.","Ажил дээр чиглүүлэгчгүй мэт санагдах, зорилгоо дахин тодорхойлох хэрэгцээ.","Чимээгүй хугацаа гарга, гэхдээ дэмжлэгээс өөрийгөө бүү тасал."],
+"Хувь заяаны хүрд":["Мөчлөг, өөрчлөлт, санаандгүй боломж, нөхцөл солигдохыг илтгэнэ.","Харилцаанд шинэ үе эхлэх, санамсаргүй учрал эсвэл нөхцөл өөрчлөгдөх.","Зах зээл, ажил, төсөлд шинэ боломж гарч болох ч нөхцөл хурдан өөрчлөгдөнө.","Өөрчлөлтийг эсэргүүцэх, давтагдсан алдаа, хяналтгүй мэт мэдрэмж.","Тогтворгүй нөхцөл, цаг хугацааны таарамжгүй байдал.","Өөрчилж чадах зүйлдээ төвлөрч, өөрчлөлтөд дасан зохиц."],
+"Шударга ёс":["Үнэн, тэнцвэр, шалтгаан-үр дагавар, хариуцлагатай шийдвэр.","Илэн далангүй ярилцах, харилцан шударга байх, амлалтаа биелүүлэх.","Гэрээ, баримт бичиг, үнэлгээ, хариуцлага, бодит үр дүн чухал.","Нэг талыг барих, үнэнийг нуух, хариуцлагаас бултах.","Алдаа тооцоо, шударга бус үнэлгээ, бичиг баримтаа шалгах хэрэгцээ.","Баримтад тулгуурлаж, өөрийн үйлдлийн үр дагаврыг хүлээн зөвшөөр."],
+"Дүүжлэгдсэн хүн":["Түр зогсолт, хүлээлт, нөхцөл байдлыг өөр өнцгөөс харах.","Яаралгүй ойлголцох, хариу нэхэхийн оронд нөгөө хүний өнцгийг сонсох.","Төлөвлөгөөг түр азнаж, шинэ арга барил бодох. Шууд үр дүн шаардахгүй байх.","Золиосоо хэтрүүлэх, гацсан байдлаа хүлээн зөвшөөрөхгүй байх.","Хойшлолт, шийдвэргүй байдал, өөрчлөх шаардлагатай арга барил.","Зогсолтыг бүтэлгүйтэл гэж бүү үз; юу сурахыг ажигла."],
+"Үхэл":["Нэг үе дуусч, шинэ үе эхлэх өөрчлөлт. Шууд утгаараа үхлийг зөгнөдөггүй.","Хуучин харилцааны хэв маяг дуусч, шинэ шатанд шилжих эсвэл тавьж явуулах хэрэгцээ.","Хуучирсан арга, төсөл, ажлын чиглэлийг өөрчлөх боломж.","Өөрчлөлтөөс айж зууралдах, дууссан зүйлийг сунжруулах.","Ажлын шилжилт хойшлох, шинэчлэлд эсэргүүцэл үзүүлэх.","Дуусах ёстой зүйлийг хүлээн зөвшөөрөх нь шинэ эхлэлийн зай гаргана."],
+"Тэнцвэр":["Хэмжээ, эв зохицол, тэвчээр, эсрэг зүйлсийг уялдуулах.","Харилцаанд тайван ярилцах, харилцан буулт хийх, итгэлээ аажмаар бүтээх.","Ачаалал, мөнгө, цагийг тэнцвэртэй хуваарилах.","Хэт туйлшрах, тэвчээр алдах, зохицуулалтгүй байдал.","Ажлын хэмнэл алдагдах, нөөцөө буруу хуваарилах.","Яарахгүйгээр бага багаар зөв хэмжээгээ ол."],
+"Чөтгөр":["Хамаарал, уруу таталт, айдас, өөрөө өөртөө тавьсан хүлээсийг анзаарах.","Хэт хамаарал, атаархал, эзэмдэх хүсэл эсвэл эрүүл бус давталтыг шалгах.","Ашиг хонжоо, шунал, ажлын хэт ачаалалд автахгүй байх.","Хортой хэв маягаас гарах, хил хязгаараа сэргээх эхлэл.","Өр, донтох зуршил, буруу гэрээ эсвэл хэт их хүсэлд анхаар.","Таныг барьж буй зүйл юу болохыг нэрлэж, тусламж авах алхам хий."],
+"Цамхаг":["Гэнэтийн илчлэлт, хуучин бүтэц нурж шинэ ойлголт төрөх. Өөрчлөлт эвгүй ч хэрэгтэй байж болно.","Нуусан асуудал ил гарах, хүлээлт нурах. Тайван, аюулгүй ярилцах хэрэгтэй.","Төлөвлөгөө огцом өөрчлөгдөх, хуучин системийг шинэчлэх шаардлага.","Өөрчлөлтөөс зугтах, асуудлыг дарах, дотроо хуримтлуулах.","Ажлын доголдол, төлөвлөгөөний эрсдэл, нөөц төлөвлөгөө хэрэгтэй.","Бат бөх биш суурийг засах нь уналтаас айхаас илүү чухал."],
+"Од":["Итгэл найдвар, урам зориг, сэтгэлээ сэргээх, урт хугацааны итгэл.","Эдгэрэл, чин сэтгэлийн холбоо, ирээдүйд итгэх мэдрэмж.","Бүтээлч санаа, алсын хараа, зорилгоо дахин тодруулах.","Итгэл алдрах, өөрийгөө бусадтай харьцуулах, урам хугарах.","Үр дүн удаан харагдах, зорилгоо жижиг алхамд хуваах хэрэгцээ.","Итгэлээ хадгал, гэхдээ мөрөөдлөө бодит алхмаар дэмж."],
+"Сар":["Тодорхойгүй байдал, айдас, төсөөлөл ба бодит байдлыг ялгах хэрэгцээ.","Нуугдмал мэдрэмж, эргэлзээ, буруу ойлголт. Шууд дүгнэлт хийхгүй байх.","Мэдээлэл дутуу үед шийдвэр гаргахгүй, нөхцөлийг дахин шалгах.","Айдас, төөрөгдөл, өөртөө итгэхгүй байх эсвэл нууц ил гарах.","Тодорхой бус даалгавар, мэдээллийн зөрүү, баримт нягтлах хэрэгцээ.","Таамаглалаа баримтаар шалгаж, тайван бай."],
+"Нар":["Ил тод байдал, амжилт, баяр баясгалан, эрч хүч.","Дулаан харилцаа, баяр баясгалан, харилцан ил тод байдал.","Үр дүн харагдах, амжилтаа тэмдэглэх, өөрийгөө харуулах боломж.","Хэт өөдрөг хүлээлт, түр зуурын саатал, амжилтаа үнэлэхгүй байх.","Ажил бүтэмжтэй болох ч хэт өөртөө итгэхээс болгоомжил.","Амжилтаа хуваалцаж, бодит ахицаа үнэл."],
+"Шүүлт":["Сэрэхүй, өнгөрснөө эргэцүүлэх, чухал шийдвэр ба шинэ дуудлага.","Өнгөрсөн асуудлаа ярилцаж, уучлал эсвэл шинэ шийдвэрт хүрэх.","Ажил мэргэжлийн чиглэлээ дүгнэх, туршлагаа ашиглан шинэ шатанд орох.","Өөрийгөө хэт шүүмжлэх, өнгөрсөнд гацах, шийдвэрээс бултах.","Хуучин алдаанаас сургамж авахгүй давтах эрсдэл.","Өөрийгөө буруутгахаас илүү сургамж авч, дараагийн алхмаа сонго."],
+"Ертөнц":["Нэг мөчлөг бүрэн дуусах, зорилго биелэх, туршлагаа нэгтгэх.","Харилцаа төлөвших, хамтын зорилгоо биелүүлэх, холбоо батжих.","Төсөл дуусгах, мэргэжлийн түвшин ахих, үр дүнгээ хүлээн авах.","Дуусгаагүй ажил, хойшлуулалт, дараагийн шатанд орохоос эмээх.","Ажлыг эцэслэх, жижиг үлдэгдлээ цэгцлэх хэрэгцээ.","Амжилтаа хүлээн зөвшөөрөөд дараагийн зорилгоо тодорхойл."]
+};
+const suitDetails = {
+"Саваа":["Хүсэл тэмүүлэл, санаачилга, бүтээлч хүч, зоригтой үйлдлийг бэлгэднэ.","Хайр дурлалд догдлол, таталцал, идэвхтэй алхам, хамтын адал явдал.","Шинэ санаа, бизнес, манлайлал, урам зоригтой ажиллах үе.","Хэт яарах, атаархал, түргэн унтрах хүсэл эсвэл зөрчил.","Ажилд саатал, урам зориг буурах, төлөвлөгөөг дахин асаах хэрэгцээ.","Эрч хүчээ нэг зорилгод төвлөрүүлж, тууштай хэрэгжүүл."],
+"Аяга":["Сэтгэл хөдлөл, хайр, нөхөрлөл, зөн мэдрэмж, дотоод ертөнцийг илэрхийлнэ.","Сэтгэлээ нээх, халамж, романтик холбоо, эвлэрэл.","Хүмүүстэй ажиллах, бүтээлч хамтын ажиллагаа, сэтгэл ханамж.","Сэтгэлээ дарах, хэт мэдрэмтгий болох, бодит байдлаас зугтах.","Ажилд урамгүй болох, багийн уур амьсгалд анхаарах.","Мэдрэмжээ хүлээн зөвшөөрөөд, бодит нөхцөлтэй тэнцвэржүүл."],
+"Илд":["Бодол, харилцаа, шийдвэр, үнэн, зөрчил, оюуны сорилтыг бэлгэднэ.","Илэн далангүй яриа, үл ойлголцлыг шийдэх, үгний нөлөөг анзаарах.","Шинжилгээ, төлөвлөлт, асуудал шийдвэрлэх, шударга хэлэлцээр.","Хэт бодох, хатуу үг, маргаан, үнэнийг гуйвуулах.","Стресс, харилцааны доголдол, шийдвэрийг баримтаар нягтлах хэрэгцээ.","Баримт ба таамгийг ялгаж, үгээ бодож хэл."],
+"Зоос":["Материаллаг суурь, мөнгө, биеийн хөдөлмөр, ур чадвар, тогтвортой өсөлтийг илтгэнэ.","Найдвартай байдал, өдөр тутмын халамж, хамтын амьдралын бодит суурь.","Орлого, хуримтлал, ур чадвар, ажлын үр дүнг бодитоор өсгөх үе.","Мөнгөний айдас, хэт материаллаг хандлага, тогтворгүй суурь.","Төсөв, нөөц, ажлын чанараа дахин шалгах шаардлага.","Бага багаар хуримтлуулж, бодит үнэ цэн бүтээ."]
+};
+const rankDetails = {
+"Эйс":["Шинэ эхлэл, цэвэр боломж, анхны алхам.","Шинэ мэдрэмж, танил, санал эсвэл сэтгэлээ нээх боломж.","Шинэ ажил, санаа, орлогын эх үүсвэрийг эхлүүлэх боломж.","Боломжийг анзаарахгүй өнгөрөөх, эхлэл саатах.","Эхлэхийн өмнө хэрэгцээ, нөөцөө тодорхойл."],
+"Хоёр":["Хоёр талын сонголт, тэнцвэр, хамтын ажиллагаа.","Харилцан таталцал, ойлголцол, холбоо тогтоох.","Түншлэл, төлөвлөлт, хоёр хувилбарыг харьцуулах.","Эргэлзээ, тэнцвэргүй байдал, шийдвэргүйдэл.","Сонголтоо мэдээлэлтэй хийж, хоёр талын хэрэгцээг сонс."],
+"Гурав":["Өсөлт, хамтын хүч, эхний үр дүн, өргөжилт.","Найз нөхдийн дэмжлэг, баяр хөөр, харилцааны хүрээ тэлэх.","Багаар ажиллах, хамтын төсөл, ахицын эхлэл.","Гуравдагч нөлөө, багийн үл ойлголцол, төлөвлөгөө сарних.","Хамтын зорилго, үүргээ тодорхой болго."],
+"Дөрөв":["Суурь, тогтвортой байдал, амралт эсвэл хамгаалалт.","Аюулгүй мэдрэмж, харилцаагаа бат бөх болгох.","Тогтсон ажлын хэмнэл, нөөцөө хамгаалах.","Хэт зууралдах, зогсонги байдал, өөрчлөлтөөс айх.","Тогтвортой байдлаа хадгалахдаа өсөлтөд зай үлдээ."],
+"Тав":["Сорилт, зөрчил, дутагдал, өөрчлөлт шаардах нөхцөл.","Гомдол, үл ойлголцол, сэтгэл гонсойх.","Өрсөлдөөн, алдагдал, нөөцийн хомсдолыг зохицуулах.","Маргаанаас гарах, алдаагаа хүлээн зөвшөөрөх боломж.","Асуудлыг нуухгүй, шийдэх боломжтой хэсгээс эхэл."],
+"Зургаа":["Тусламж, шилжилт, тэнцвэр сэргэх, туршлагаа хуваалцах.","Өнгөрсөн дурсамж, эвлэрэл, халамжтай харилцаа.","Дэмжлэг авах, мэдлэг хуваалцах, илүү тайван үе рүү шилжих.","Өнгөрсөнд гацах, тусламж хүлээж авахгүй байх.","Өөрт тусалсан хүмүүст талархаж, урагшил."],
+"Долоо":["Үнэлгээ, тэвчээр, олон сонголт, байр сууриа хамгаалах.","Харилцаандаа хүлээлт, итгэл, хил хязгаараа ярилцах.","Үр дүнгээ шалгах, стратегиа хамгаалах, дараагийн алхмаа сонгох.","Эргэлзээ, бодит бус мөрөөдөл, буруу сонголт.","Бүх боломжийг биш, зорилгод нийцэхийг сонго."],
+"Найм":["Хөдөлмөр, хурд, давталт, ур чадварын ахиц.","Харилцааг хөгжүүлэхийн тулд тогтмол анхаарал тавих.","Дадлага, сургалт, хурдан мэдээ эсвэл ахиц.","Ядаргаа, яаравчлах, нэг хэвийн давталтад гацах.","Чанартай давталт хийж, амралтаа төлөвлө."],
+"Ес":["Хувийн хүч, үр дүн, сэтгэл ханамж, бие даасан байдал.","Өөрийгөө хайрлах, хил хязгаараа мэдэх, итгэлтэй холбоо.","Ажлын үр дүн, бие даасан амжилт, туршлага.","Ганцаардал, өөрийгөө тусгаарлах, сэтгэл дундуур байдал.","Амжилтаа үнэлээд, бусадтай холбоогоо хадгал."],
+"Арав":["Нэг мөчлөгийн оргил, хариуцлага, бүрэн дүүрэн үр дүн.","Гэр бүл, хамтын ирээдүй, харилцааны дараагийн шат.","Том төсөл, ажлын оргил ачаалал эсвэл тогтвортой үр дүн.","Хэт их ачаа, дуусгахгүй сунжрах, хариуцлага хуваарилах хэрэгцээ.","Бүхнийг ганцаараа үүрэлгүй, үүргээ хуваарил."],
+"Хуудас":["Сониуч зан, суралцах, шинэ мэдээ, эхлэн суралцагчийн эрч хүч.","Мессеж, сээтэгнэл, шинэ танил, мэдрэмжээ илэрхийлэх эхлэл.","Сургалт, санал, шинэ ур чадвар эзэмших боломж.","Гэнэн амлалт, хариуцлагагүй мэдээ, туршлага дутмаг.","Сониуч байдлаа хадгалж, мэдээллээ баталгаажуул."],
+"Хүлэг":["Хөдөлгөөн, эрмэлзэл, зоригтой үйлдэл, зорилгын төлөө явах.","Хайраа илэрхийлэх алхам, идэвхтэй танилцах эсвэл уулзалт.","Шинэ ажил, томилолт, зорилгодоо эрчтэй хүрэх.","Яаруу зан, тогтворгүй байдал, амлалтаа биелүүлэхгүй байх.","Хурдтай байж болно, гэхдээ чиглэл ба хариуцлагаа бүү март."],
+"Хатан":["Мэдрэмжээ ойлгох, ухаалаг халамж, дотоод хүч.","Эмпатитай харилцаа, халамж, сэтгэлээ ойлгуулах.","Хүмүүстэй ажиллах, бүтээлч манлайлал, зөөлөн ур чадвар.","Сэтгэл хөдлөлөөр удирдуулах, хэт эмзэглэх, атаархал.","Мэдрэмжээ хүндэл, гэхдээ шийдвэрээ тайван гарга."],
+"Хаан":["Төлөвшил, хариуцлага, удирдлага, тогтвортой шийдвэр.","Найдвартай түншлэл, амлалтаа үйлдлээр батлах.","Манлайлал, мэргэжлийн туршлага, нөөцөө удирдах.","Хатуу хяналт, бардамнал, мэдрэмжээ хаах.","Эрх мэдлээ бусдыг дэмжихэд ашигла."]
+};
+function cardInfo(card){
+ if(detailed[card.name]) return detailed[card.name];
+ const suit=suits.find(x=>card.name.endsWith(x[0]));
+ const rank=ranks.find(x=>card.name.startsWith(x+" "));
+ if(suit&&rank){const base=suitDetails[suit[0]],r=rankDetails[rank];return [
+ `${base[0]} ${r[0]}`,
+ `${base[1]} ${r[1]}`,
+ `${base[2]} ${r[2]}`,
+ `${base[3]} ${r[3]}`,
+ `${base[4]} ${r[4]}`,
+ `${base[5]} ${r[5]}`
+ ]}
+ return [card.meaning,"Харилцаандаа анхааралтай, шударга бай.","Ажил, мөнгөний асуудлыг бодитоор үнэл.","Энэ утга саатсан эсвэл хэтэрсэн байдлаар илэрч болно.","Нөхцөл байдлыг дахин шалга.","Өөрийн сонголтоо ухамсартай хий."];
+}
+
+const positions=["Өнгөрсөн","Одоо","Сорилт","Зөвлөгөө","Боломжит үр дүн"];
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab,.view").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.view).classList.add("active")});
+let selectedCards=[];let revealed=false;
+function makePicker(){const p=document.getElementById("picker");p.innerHTML="";shuffle(deck).forEach((c)=>{let b=document.createElement("button");b.type="button";b.className="pick-card";b.title="Нууц хөзөр";b.setAttribute("aria-label","Нүүрээ нуусан Tarot хөзөр сонгох");b.onclick=()=>{if(revealed)return;let at=selectedCards.findIndex(x=>x.name===c.name);if(at>=0){selectedCards.splice(at,1);b.classList.remove("selected")}else if(selectedCards.length<5){selectedCards.push(c);b.classList.add("selected")}document.getElementById("selectionCount").textContent=selectedCards.length+" / 5 хөзөр сонгосон";document.getElementById("revealBtn").disabled=selectedCards.length!==5};p.append(b)})}
+function reveal(){if(selectedCards.length!==5||revealed)return;revealed=true;document.getElementById("picker").style.display="none";document.getElementById("revealBtn").disabled=true;const spread=document.getElementById("spread"),out=document.getElementById("reading");spread.innerHTML="";out.innerHTML="";selectedCards.forEach((c,i)=>{let rev=Math.random()<.28,info=cardInfo(c);let el=document.createElement("div");el.className="reveal-card";el.style.animationDelay=(i*.38)+"s";el.innerHTML=`<div class="card-face card-back"><span>☾</span></div><div class="card-face card-front"><small>✧ САРНЫ МЭРГЭ ✧</small><div class="card-art"><img src="${c.art}" alt="${c.name}" loading="lazy"></div><strong>${c.name}</strong><small>${c.group}</small></div>`;spread.append(el);setTimeout(()=>el.classList.add("flipped"),650+i*650);let a=document.createElement("article");a.style.opacity="0";a.style.transform="translateY(18px)";a.style.transition="opacity .7s,transform .7s";a.innerHTML=`<small class="muted">${i+1}. ${positions[i]} · ${rev?"Урвуу":"Зөв"} байрлал</small><h3>${c.symbol} ${c.name}</h3><p><b>Ерөнхий утга:</b> ${info[0]}</p><p><b>${rev?"Урвуу байрлалын тайлал":"Зөв байрлалын тайлал"}:</b> ${info[rev?3:0]}</p><p><b>Хайр дурлал:</b> ${info[1]}</p><p><b>Ажил, мөнгө:</b> ${info[2]}</p><p><b>Анхаарах зүйл:</b> ${info[4]}</p><p><b>Зөвлөгөө:</b> ${info[5]}</p>`;out.append(a);setTimeout(()=>{a.style.opacity="1";a.style.transform="translateY(0)"},1500+i*650)});let note=document.createElement("p");note.className="muted";note.style.textAlign="center";let q=document.getElementById("question").value.trim();note.textContent=(q?"Таны асуулт: “"+q+"”. ":"")+"Энэхүү тайлал нь бэлгэдэл, өөрийгөө эргэцүүлэхэд зориулагдсан.";out.prepend(note)}
+document.getElementById("revealBtn").onclick=reveal;document.getElementById("reset").onclick=()=>{selectedCards=[];revealed=false;document.getElementById("picker").style.display="grid";document.getElementById("spread").innerHTML="";document.getElementById("reading").innerHTML="";document.getElementById("question").value="";document.getElementById("selectionCount").textContent="0 / 5 хөзөр сонгосон";document.getElementById("revealBtn").disabled=true;makePicker()};
+makePicker();
+const animals=[["Морь","🐎","Хөдөлгөөн, ахиц, аялал"],["Тэмээ","🐪","Тэвчээр, холын зорилго"],["Хонь","🐑","Амар амгалан, элбэгшил"],["Ямаа","🐐","Сонголт, өөрчлөлт"]];
+document.getElementById("throw").onclick=()=>{let vals=Array.from({length:4},()=>animals[Math.floor(Math.random()*4)]),d=document.getElementById("dice"),r=document.getElementById("shagaiResult");d.innerHTML="";vals.forEach(v=>{let x=document.createElement("div");x.className="die";x.innerHTML=`${v[1]}<span>${v[0]}</span>`;d.append(x)});let counts=animals.map(a=>({...{name:a[0],emoji:a[1],meaning:a[2]},n:vals.filter(v=>v[0]===a[0]).length})).filter(a=>a.n);r.innerHTML=`<div class="panel"><h3 style="color:var(--gold)">Таны буусан шагайн тайлал</h3><p>${counts.map(x=>`${x.emoji} ${x.name}: ${x.n}`).join(" · ")}</p><p>${counts.map(x=>x.meaning).join(". ")}. Нийлбэр утга нь өөрчлөлт, тэвчээр, боломжоо ажиглахыг сануулж байна.</p><p class="muted">Асуулт: ${document.getElementById("shagaiQ").value||"Ерөнхий мэргэ"}</p></div>`};
+function renderDeck(q=""){let el=document.getElementById("deckList");el.innerHTML="";deck.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())).forEach(c=>{let a=document.createElement("article");let info=cardInfo(c);a.innerHTML=`<img class="deck-art" src="${c.art}" alt="${c.name}" loading="lazy"><b>${c.symbol} ${c.name}</b><p class="muted">${c.group}</p><p><b>Ерөнхий:</b> ${info[0]}</p><p><b>Хайр:</b> ${info[1]}</p><p><b>Ажил, мөнгө:</b> ${info[2]}</p><p><b>Зөв байрлал:</b> ${info[0]}</p><p><b>Урвуу байрлал:</b> ${info[3]}</p><p><b>Зөвлөгөө:</b> ${info[5]}</p>`;el.append(a)})}
+renderDeck();document.getElementById("filter").oninput=e=>renderDeck(e.target.value);
+</script></body></html>
